@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pro Infinite Image Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="toolbar">
+        <input type="file" id="imageInput" accept="image/*">
+
+        <select id="pieceSelect">
+            <option value="25">25 Pieces (5x5)</option>
+            <option value="100" selected>100 Pieces (10x10)</option>
+            <option value="225">~200 Pieces (15x15)</option>
+            <option value="324">~300 Pieces (18x18)</option>
+            <option value="484">~500 Pieces (22x22)</option>
+            <option value="1024">~1000 Pieces (32x32)</option>
+            <option value="custom">Custom...</option>
+        </select>
+
+        <input type="number" id="customCount" placeholder="Pieces" min="4" max="2500" style="display:none;">
+
+        <button onclick="startNewGame()">Scramble</button>
+        <button id="edgeBtn" onclick="toggleEdgesOnly()">Edges Only</button>
+        <button id="refBtn" onclick="toggleReference()">Reference</button>
+
+        <div id="timerBox">00:00</div>
+        <button id="pauseBtn" onclick="togglePause()">Pause</button>
+    </div>
+
+    <div class="game-area">
+        <div class="board-wrapper">
+            <div id="board"></div>
+            <div id="pauseOverlay">PAUSED</div>
+        </div>
+
+        <div id="refPanel">
+            <span style="margin-bottom: 8px; font-size: 14px; color: #aaa;">Reference Image</span>
+            <img id="refImg" src="" alt="Reference">
+        </div>
+    </div>
+
+    <div id="status">Upload any image to start!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

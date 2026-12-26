@@ -1,0 +1,144 @@
+body {
+    font-family: system-ui, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background: #1e1e1e;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    max-width: 900px;
+}
+
+button,
+select,
+input[type="file"],
+input[type="number"] {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #2a2a2a;
+    color: #fff;
+    cursor: pointer;
+}
+
+input[type="number"] {
+    width: 75px;
+    cursor: text;
+}
+
+button:hover {
+    background: #3a3a3a;
+}
+
+button.active {
+    background: #00ffcc;
+    color: #000;
+    font-weight: bold;
+    border-color: #00ffcc;
+}
+
+#timerBox {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ffcc;
+    padding: 6px 12px;
+    background: #000;
+    border-radius: 6px;
+    border: 1px solid #333;
+}
+
+.game-area {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.board-wrapper {
+    position: relative;
+    width: 600px;
+    height: 600px;
+}
+
+#board {
+    display: grid;
+    background: #222;
+    border: 3px solid #555;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+#pauseOverlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 18, 18, 0.95);
+    color: #00ffcc;
+    font-size: 32px;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border: 3px solid #00ffcc;
+}
+
+.tile {
+    width: 100%;
+    height: 100%;
+    background-size: 600px 600px;
+    cursor: pointer;
+    box-sizing: border-box;
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.tile.selected {
+    outline: 2px solid #00ffcc;
+    z-index: 5;
+}
+
+.tile.dimmed {
+    opacity: 0.12;
+    filter: grayscale(100%);
+}
+
+#refPanel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background: #1e1e1e;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #444;
+}
+
+#refImg {
+    width: 250px;
+    height: 250px;
+    object-fit: fill;
+    border: 2px solid #555;
+}
+
+#status {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ffcc;
+}
