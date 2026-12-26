@@ -3,48 +3,65 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Pro Infinite Image Puzzle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigsaw Studio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="toolbar">
-        <input type="file" id="imageInput" accept="image/*">
+    <header class="topbar">
+        <div class="brand"> Jigsaw Studio</div>
 
-        <select id="pieceSelect">
-            <option value="25">25 Pieces (5x5)</option>
-            <option value="100" selected>100 Pieces (10x10)</option>
-            <option value="225">~200 Pieces (15x15)</option>
-            <option value="324">~300 Pieces (18x18)</option>
-            <option value="484">~500 Pieces (22x22)</option>
-            <option value="1024">~1000 Pieces (32x32)</option>
-            <option value="custom">Custom...</option>
-        </select>
+        <div class="controls">
+            <label class="file-btn">
+                Upload Image
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </label>
 
-        <input type="number" id="customCount" placeholder="Pieces" min="4" max="2500" style="display:none;">
+            <select id="pieceSelect">
+                <option value="24">24 Pieces (6×4)</option>
+                <option value="48" selected>48 Pieces (8×6)</option>
+                <option value="100">100 Pieces (10×10)</option>
+                <option value="200">200 Pieces (16×12)</option>
+                <option value="300">300 Pieces (20×15)</option>
+                <option value="500">500 Pieces (25×20)</option>
+                <option value="custom">Custom...</option>
+            </select>
 
-        <button onclick="startNewGame()">Scramble</button>
-        <button id="edgeBtn" onclick="toggleEdgesOnly()">Edges Only</button>
-        <button id="refBtn" onclick="toggleReference()">Reference</button>
+            <input type="number" id="customCount" placeholder="Count" min="4" max="1000" hidden>
 
-        <div id="timerBox">00:00</div>
-        <button id="pauseBtn" onclick="togglePause()">Pause</button>
-    </div>
-
-    <div class="game-area">
-        <div class="board-wrapper">
-            <div id="board"></div>
-            <div id="pauseOverlay">PAUSED</div>
+            <button id="scrambleBtn">Scramble</button>
+            <button id="edgeBtn">Edges Only</button>
+            <button id="refBtn">Reference</button>
+            <button id="pauseBtn">Pause</button>
         </div>
 
-        <div id="refPanel">
-            <span style="margin-bottom: 8px; font-size: 14px; color: #aaa;">Reference Image</span>
+        <div class="stats">
+            <span id="progressText">0%</span>
+            <span id="timerBox">00:00</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="emptyState">
+            <p>Upload any photo, artwork, or meme to cut it into real jigsaw pieces.</p>
+        </div>
+
+        <div id="pauseOverlay">
+            <div class="pause-card">
+                <h2>Game Paused</h2>
+                <button id="resumeBtn">Resume Puzzle</button>
+            </div>
+        </div>
+
+        <div id="refPanel" hidden>
+            <div class="ref-header">Reference</div>
             <img id="refImg" src="" alt="Reference">
         </div>
-    </div>
-
-    <div id="status">Upload any image to start!</div>
+    </main>
 
     <script src="script.js"></script>
 </body>
